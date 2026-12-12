@@ -81,6 +81,9 @@ class ShortConvMetadata(NamedTuple):
     # Verify scratch rows (int32) when they are pinned to request-table rows;
     # None means the conv writes its scratch at batch positions.
     verify_scratch_rows: Optional[torch.Tensor] = None
+    retrieve_next_token: Optional[torch.Tensor] = None
+    retrieve_next_sibling: Optional[torch.Tensor] = None
+    retrieve_parent_token: Optional[torch.Tensor] = None
 
 
 class ShortConvAttnBackend(MambaAttnBackendBase):
@@ -231,6 +234,9 @@ class ShortConvAttnBackend(MambaAttnBackendBase):
             slot_ids_cpu=self._slot_ids_cpu,
             has_prefix_cpu=self._has_prefix_cpu,
             verify_scratch_rows=verify_scratch_rows,
+            retrieve_next_token=md.retrieve_next_token,
+            retrieve_next_sibling=md.retrieve_next_sibling,
+            retrieve_parent_token=md.retrieve_parent_token,
         )
 
     # The short-conv layers are invoked via conv_state_metadata + the model's own
